@@ -4,7 +4,8 @@ import { el } from "./util.js";
 import { confetti } from "./confetti.js";
 import { createMusic } from "./music.js";
 
-const $ = (id) => document.getElementById(id);
+// never returns null: if an element is missing (old cached HTML + new JS or vice versa) the page still works
+const $ = (id) => document.getElementById(id) || document.createElement("div");
 
 /* ---------- date / unlock logic ---------- */
 // ?day=N  -> pretend today is December N (preview)
@@ -205,10 +206,15 @@ let downOnBackdrop = false;
 card.addEventListener("pointerdown", (e) => { downOnBackdrop = e.target === card; });
 card.addEventListener("click", (e) => { if (e.target === card && downOnBackdrop) closeCard(); }); // backdrop click (only if the press also started there)
 
+renderGrid();
+// keep "today" fresh if the page stays open past midnight
+setInterval(() => { if (!card.open) renderGrid(); }, 60000);
+
 /* ---------- background music ---------- */
 // Browsers block sound until the user taps something, so music starts from the button.
 // If she turned it on last time, it starts again at her first tap anywhere on the page.
 const musicBtn = $("music");
+try {
 if (CONFIG.music === false) {
   musicBtn.hidden = true;
 } else {
@@ -235,8 +241,19 @@ if (CONFIG.music === false) {
     document.addEventListener("keydown", resume, { once: true, capture: true });
   }
   renderMusic();
-}
 
-renderGrid();
-// keep "today" fresh if the page stays open past midnight
-setInterval(() => { if (!card.open) renderGrid(); }, 60000);
+  // Secret: tap the music note 4 times quickly (each tap within 0.5 s of the last) to wipe saved progress.
+  const taps = [];
+  musicBtn.addEventListener("click", () => {
+    taps.push(Date.now());
+    if (taps.length > 4) taps.shift();
+    if (taps.length === 4 && taps.every((t, i) => i === 0 || t - taps[i - 1] < 500)) {
+      taps.length = 0;
+      state.opened = {}; state.redeemed = {};
+      save(); renderGrid();
+      toast("Postup vymazán.");
+    }
+  });
+}
+} catch (e) { console.error("music setup failed", e); }
+
