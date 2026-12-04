@@ -68,9 +68,6 @@ function renderGrid() {
     li.append(b);
     grid.append(li);
   }
-  const done = Object.keys(state.opened).filter((k) => isUnlocked(+k)).length;
-  const avail = ORDER.filter(isUnlocked).length;
-  $("progress").textContent = avail ? `Otevřeno ${done} z ${avail} dostupných` : "Zatím nic k otevření.";
 }
 
 let toastTimer;

@@ -27,7 +27,6 @@ body {
 .eyebrow { margin: 0 0 8px; letter-spacing: .22em; text-transform: uppercase; font-size: 12px; color: var(--accent); }
 h1 { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 6vw, 42px); }
 .intro { margin: 0 auto 10px; max-width: 46ch; color: var(--muted); line-height: 1.5; }
-.progress { margin: 0; font-size: 13px; color: var(--muted); }
 .foot { text-align: center; margin-top: 34px; color: var(--muted); font-family: var(--serif); font-style: italic; }
 
 /* ---------- grid ---------- */
