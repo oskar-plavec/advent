@@ -44,7 +44,13 @@ h1 { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: c
 .door.locked { opacity: .45; cursor: not-allowed; background: #0f1627; }
 .door.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 22px rgba(242,184,75,.35); animation: pulse 2.6s ease-in-out infinite; }
 .door.missed::after { content: ""; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.door.opened { background: transparent; border-style: dashed; color: var(--muted); }
+.door.opened {
+  color: #f7d98f; border-color: rgba(242,184,75,.6);
+  background: linear-gradient(160deg, rgba(242,184,75,.26), rgba(242,184,75,.09));
+  box-shadow: inset 0 0 16px rgba(242,184,75,.12), 0 0 10px rgba(242,184,75,.12);
+  text-shadow: 0 0 10px rgba(242,184,75,.35);
+}
+.door.opened:hover { border-color: var(--accent); }
 .door.shake { animation: shake .4s; }
 @keyframes shake { 20%{transform:translateX(-5px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(3px)} }
 @keyframes pulse { 50% { box-shadow: 0 0 0 1px var(--accent), 0 0 34px rgba(242,184,75,.5); } }
