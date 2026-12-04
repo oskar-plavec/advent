@@ -221,7 +221,6 @@ if (CONFIG.music === false) {
     musicBtn.classList.toggle("on", on);
     musicBtn.classList.toggle("hint", pref === null);
     musicBtn.setAttribute("aria-pressed", String(on));
-    $("music-state").textContent = on ? "zapnuta" : "vypnuta";
   };
   const setPref = (v) => { pref = v; try { localStorage.setItem(MUSIC_KEY, v); } catch {} };
   musicBtn.addEventListener("click", () => {
