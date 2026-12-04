@@ -20,6 +20,8 @@ export const CONFIG = {
   year: 2026,
   allowPreview: false, // false = na hostovaném webu nejde přeskakovat přes ?all=1 / ?day=N (u tebe na localhostu to funguje vždy)
   eyebrow: "Prosinec 2026",
+  music: true,       // false = bez hudby a bez tlačítka
+  musicFile: "",     // prázdné = vestavěné koledy; nebo cesta k vlastnímu souboru, např. "music/hudba.mp3" (pozor na autorská práva)
   title: "Adventní kalendář",
 };
 

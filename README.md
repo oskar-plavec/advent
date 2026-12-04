@@ -15,6 +15,12 @@ Statický web (HTML/CSS/JS, bez instalace). Texty jsou česky, vše osobní je v
 3. Pexeso může používat tvoje fotky: odkomentuj `images` u dne 4 (šest cest).
 4. Typy dnů a hry si můžeš libovolně prohodit, stačí změnit `type` / `game`.
 
+## Hudba
+Vpravo nahoře je tlačítko „♪ Hudba“. Prohlížeče nepouštějí zvuk samy, takže ho Ana musí jednou zapnout. Pamatuje si, jestli ji měla zapnutou, a příště se rozezní po prvním klepnutí na stránku.
+- Ve výchozím stavu hrají vestavěné koledy (Tichá noc, Jingle Bells, public domain), které se syntetizují přímo v prohlížeči. Žádný zvukový soubor, žádné autorské právo.
+- Vlastní skladba: dej soubor do složky `music/` a v `js/content.js` nastav `musicFile: "music/hudba.mp3"`. Pozor: repozitář je veřejný, nahrávej jen hudbu, kterou smíš zveřejnit (např. royalty-free).
+- Vypnutí úplně: `music: false` v `js/content.js`.
+
 ## Náhled lokálně
 Moduly nefungují přes `file://`, spusť `serve.bat` (potřebuje Python) a otevři <http://localhost:8000>. Server nic necachuje, takže změny vidíš po obyčejném obnovení.
 

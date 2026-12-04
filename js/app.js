@@ -2,6 +2,7 @@ import { CONFIG, DAYS } from "./content.js";
 import { startSnow } from "./snow.js";
 import { el } from "./util.js";
 import { confetti } from "./confetti.js";
+import { createMusic } from "./music.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -203,6 +204,39 @@ $("close").addEventListener("click", closeCard);
 let downOnBackdrop = false;
 card.addEventListener("pointerdown", (e) => { downOnBackdrop = e.target === card; });
 card.addEventListener("click", (e) => { if (e.target === card && downOnBackdrop) closeCard(); }); // backdrop click (only if the press also started there)
+
+/* ---------- background music ---------- */
+// Browsers block sound until the user taps something, so music starts from the button.
+// If she turned it on last time, it starts again at her first tap anywhere on the page.
+const musicBtn = $("music");
+if (CONFIG.music === false) {
+  musicBtn.hidden = true;
+} else {
+  const MUSIC_KEY = "ana-advent-music";
+  const music = createMusic({ file: CONFIG.musicFile });
+  let pref = null;
+  try { pref = localStorage.getItem(MUSIC_KEY); } catch {}
+  let on = pref === "on";
+  const renderMusic = () => {
+    musicBtn.classList.toggle("on", on);
+    musicBtn.classList.toggle("hint", pref === null);
+    musicBtn.setAttribute("aria-pressed", String(on));
+    $("music-state").textContent = on ? "zapnuta" : "vypnuta";
+  };
+  const setPref = (v) => { pref = v; try { localStorage.setItem(MUSIC_KEY, v); } catch {} };
+  musicBtn.addEventListener("click", () => {
+    on = !on;
+    setPref(on ? "on" : "off");
+    on ? music.start() : music.stop();
+    renderMusic();
+  });
+  if (on) {
+    const resume = () => { if (on) music.start(); };
+    document.addEventListener("pointerdown", resume, { once: true, capture: true });
+    document.addEventListener("keydown", resume, { once: true, capture: true });
+  }
+  renderMusic();
+}
 
 renderGrid();
 // keep "today" fresh if the page stays open past midnight

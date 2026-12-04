@@ -22,7 +22,7 @@ body {
 }
 #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
-.page { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 36px 18px 48px; }
+.page { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 64px 18px 48px; }
 .top { text-align: center; margin-bottom: 28px; }
 .eyebrow { margin: 0 0 8px; letter-spacing: .22em; text-transform: uppercase; font-size: 12px; color: var(--accent); }
 h1 { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 6vw, 42px); }
@@ -224,3 +224,13 @@ body .letter + .sign { color: var(--ink); }
 .dc.lit .dc-ball { filter: drop-shadow(0 0 6px currentColor); }
 .dc-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .dc-row .btn { padding: 8px 16px; font-size: 14px; }
+
+/* music toggle */
+.music { position: fixed; top: 14px; right: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(19,27,46,.85); color: var(--muted); font: 13px var(--sans); cursor: pointer; backdrop-filter: blur(6px); }
+.music .music-note { font-size: 15px; }
+.music .music-state { opacity: .75; }
+.music.on { color: var(--accent); border-color: rgba(242,184,75,.55); }
+.music:hover { border-color: var(--accent-dim); }
+.music.hint { animation: musicpulse 2.4s ease-in-out infinite; }
+@keyframes musicpulse { 50% { box-shadow: 0 0 0 5px rgba(242,184,75,.18); } }
