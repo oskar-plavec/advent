@@ -60,8 +60,8 @@ export const DAYS = {
   },
 
   7: {
-    type: "coupon", title: "Večer podle tebe",
-    text: "Ty vybereš film, jídlo i pohovku. Já nemám právo veta. Platí kdykoli, bez výmluv.",
+    type: "coupon", title: "Houska se sýrem",
+    text: "1x pozvání na housku se sýrem a kávu + předcházející/následovná aktivita dle výběru",
   },
 
   8: {
