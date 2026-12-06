@@ -61,7 +61,7 @@ export const DAYS = {
 
   7: {
     type: "coupon", title: "Houska se sýrem",
-    text: "1x pozvání na housku se sýrem a kávu + předcházející/následovná aktivita dle výběru",
+    text: "1x pozvání na housku se sýrem a kávu + předcházející/následovní aktivitu dle výběru",
   },
 
   8: {
