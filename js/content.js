@@ -67,12 +67,12 @@ export const DAYS = {
   8: {
     type: "game", game: "quiz", title: "Jak dobře mě znáš",
     text: "Pár otázek o nás. Špatné odpovědi se nepočítají jako chyba, jen jako zajímavý názor.",
-    // TODO: uprav otázky a správné odpovědi (answer = index od 0)
+    // TODO: uprav otázky a správné odpovědi (answer: 0 = první možnost, 1 = druhá, 2 = třetí)
     questions: [
-      { q: "Kdo z nás dvou častěji řekne „ještě pět minut“?", options: ["Já", "Ty", "Oba, je to problém"], answer: 2, right: "Přesně. Budík nás oba nenávidí.", wrong: "Hezký pokus. Správně: oba." },
-      { q: "Co je u nás vždycky dobrý nápad?", options: ["Jít spát brzo", "Něco dobrého k jídlu", "Uklízet o víkendu"], answer: 1, right: "Jasně.", wrong: "Ne. Jídlo vyhrává vždycky." },
-      { q: "Kdo z nás by přežil první den zombie apokalypsy?", options: ["Já, díky svým schopnostem", "Ty, díky tomu, že se mnou nepůjdeš", "Nikdo, protože bychom se hádali o plán"], answer: 2, right: "Správně. Ale hádali bychom se roztomile.", wrong: "Optimista. Správně: nikdo." },
-      { q: "Kolik filmů jsme dokoukali do konce bez usnutí?", options: ["Všechny", "Většinu", "Na tohle se neptej"], answer: 2, right: "Mlčím jako hrob.", wrong: "Moc štědré. Správně: neptej se." },
+      { q: "Jaký je můj ofiko osobák na 400m?", options: ["57.56", "57.29", "56.89"], answer: 1, right: "Správně", wrong: "Špatně, správně je 57.29" },
+      { q: "Co je můj oblíbený trénink?", options: ["ANP", "Cirkus", "Poska"], answer: 0, right: "Správně, to bylo docela jasný.", wrong: "No jestli jsi tohle popletla, tak mě moc neznáš :(" },
+      { q: "Co jsou mé oblíbené hory?", options: ["Alpy", "Krušky", "Krkonoše"], answer: 1, right: "Správně, Jizerky by taky byly dobrá volba", wrong: "Je pravda, že mám rád jakýkoliv hory" },
+      { q: "Kolik párů běžeckých bot mám aktuálně v rotaci (tretry se taky počítají)?", options: ["5", "10", "6"], answer: 1, right: "Úplně správně by bylo n+1", wrong: "Špatně, nikdy nemůžeš mít moc bot" },
     ],
   },
 
