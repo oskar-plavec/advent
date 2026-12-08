@@ -95,7 +95,7 @@ export const DAYS = {
 
   12: {
     type: "game", game: "cipher", title: "Tajná zpráva",
-    text: "Zpráva je zašifrovaná. Najdi správný posun abecedy a přečti si ji.",
+    text: "Zpráva je zašifrovaná. Otoč kolem na správný posun (začátek ti napoví) a potvrď to.",
     message: "Jsi nejlepší část mého týdne. Tohle je jen kostra, napiš sem něco svého.", // TODO: tvoje zpráva (šifruje se bez diakritiky, po rozluštění se ukáže správně)
     shift: 7, // TODO: klíč, 1–25
     hint: "Nápověda: klíč je číslo, které k nám patří. (doplň vlastní)", // TODO

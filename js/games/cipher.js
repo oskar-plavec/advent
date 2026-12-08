@@ -1,62 +1,167 @@
-import { el } from "../util.js";
+import { el, reducedMotion } from "../util.js";
+import { s as svg } from "../tree.js";
+import { tone, chime } from "./kit.js";
 
-// Caesar cipher. ctx: message (plain text), shift (1-25 key), hint, sign.
-// She turns the dial until the text becomes readable; the right shift solves it.
-const strip = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
-const A = 65;
-function shiftText(text, k) {
-  return text.replace(/[A-Z]/g, (ch) => String.fromCharCode(((ch.charCodeAt(0) - A + k) % 26 + 26) % 26 + A));
+// Caesar cipher with a decoder wheel. ctx: message (plain text), shift (1-25 key), hint, sign.
+// Turning the wheel only decodes the first few letters; she has to confirm the key to read the rest.
+// Help appears after wrong tries, so it can always be solved.
+const strip = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const A = 65, STEP = 360 / 26;
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const mod = (n) => ((n % 26) + 26) % 26;
+const shiftText = (text, k) => text.replace(/[A-Z]/g, (ch) => String.fromCharCode(mod(ch.charCodeAt(0) - A + k) + A));
+
+// how many characters make a useful sample: whole words, at least 6 letters
+function sampleLength(text) {
+  let n = 0;
+  for (const word of text.split(/(?<=\s)/)) {
+    n += word.length;
+    if (text.slice(0, n).replace(/[^A-Z]/g, "").length >= 6) break;
+  }
+  return n;
 }
 
 export function start(box, ctx) {
-  const plain = String(ctx.message || "");
-  const key = (((ctx.shift | 0) % 26) + 26) % 26 || 7;
-  const cipher = shiftText(strip(plain).toUpperCase(), key);
+  const plain = String(ctx.message || "Veselé Vánoce.");
+  const key = mod(ctx.shift | 0) || 7;
+  const bare = strip(plain).toUpperCase();
+  const cipher = shiftText(bare, key);
+  const cut = sampleLength(bare);
 
   const view = el("p", "cph-text");
+  const sample = el("span", "cph-sample"), rest = el("span", "cph-rest");
+  view.append(sample, rest);
+
+  // ---- wheel ----
+  const wheel = svg("svg", { viewBox: "-150 -150 300 300", class: "cph-wheel", role: "slider", tabindex: "0", "aria-label": "Dekódovací kolo", "aria-valuemin": 0, "aria-valuemax": 25 });
+  svg("circle", { r: 148, class: "cph-outer" }, wheel);
+  svg("circle", { r: 117, class: "cph-inner" }, wheel);
+  svg("circle", { r: 82, class: "cph-hub" }, wheel);
+  const place = (parent, ch, i, r, cls) => {
+    const g = svg("g", { transform: `rotate(${i * STEP}) translate(0 ${-r})` }, parent);
+    const t = svg("text", { class: cls }, g);
+    t.textContent = ch;
+    return t;
+  };
+  const outer = [...LETTERS].map((ch, i) => place(wheel, ch, i, 132, "cph-o"));
+  const ring = svg("g", { class: "cph-ring" }, wheel);
+  [...LETTERS].forEach((ch, i) => place(ring, ch, i, 100, "cph-i"));
+  // window at the top shows which pair is lined up
+  svg("path", { d: "M-15 -146 H15 V-86 H-15 Z", class: "cph-window" }, wheel);
+  // hub: a tiny familiar summit, and the current key
+  svg("path", { d: "M-48 -14 L-14 -44 L-6 -44 L6 -44 L14 -44 L48 -14", class: "cph-peak" }, wheel);
+  [[9, -48], [6, -52], [3.5, -55.5]].forEach(([rx, y]) => svg("ellipse", { cx: -4, cy: y, rx, ry: 2.2, class: "cph-disc" }, wheel));
+  const num = svg("text", { y: 12, class: "cph-num" }, wheel);
+  const cap = svg("text", { y: 44, class: "cph-cap" }, wheel); cap.textContent = "POSUN";
+
   const ctl = el("div", "cph-ctl");
-  const minus = el("button", "btn ghost cph-btn", "◀"); minus.type = "button"; minus.setAttribute("aria-label", "Posun zpět");
-  const plus = el("button", "btn ghost cph-btn", "▶"); plus.type = "button"; plus.setAttribute("aria-label", "Posun vpřed");
-  const label = el("span", "cph-shift");
-  ctl.append(minus, label, plus);
+  const mk = (cls, text, label) => { const b = el("button", cls, text); b.type = "button"; if (label) b.setAttribute("aria-label", label); return b; };
+  const minus = mk("btn ghost cph-btn", "◀", "Posun zpět");
+  const ok = mk("btn", "Rozšifrovat");
+  const plus = mk("btn ghost cph-btn", "▶", "Posun vpřed");
+  ctl.append(minus, ok, plus);
 
-  const map = el("div", "cph-map");
-  const rowTop = el("div", "cph-row"), rowBot = el("div", "cph-row");
-  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-  const topCells = letters.map((l) => rowTop.appendChild(el("span", null, l)));
-  const botCells = letters.map(() => rowBot.appendChild(el("span", "cph-b")));
-  map.append(rowTop, rowBot);
-
-  box.append(view, ctl, map);
+  const status = el("p", "hud", "Otáčej kolem, dokud začátek nedává smysl.");
+  const help = el("p", "hud cph-help");
+  box.append(view, wheel, ctl, status, help);
   if (ctx.hint) box.append(el("p", "hud cph-hint", ctx.hint));
 
-  let s = 0, solved = false;
+  let k = 0, tries = 0, solved = false;
+  const timers = new Set();
+  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
+
   function render() {
-    label.textContent = `Posun: ${s}`;
-    view.textContent = shiftText(cipher, -s);
-    letters.forEach((l, i) => { botCells[i].textContent = shiftText(l, -s); });
-    topCells.forEach((c) => c.classList.toggle("same", s === 0));
+    const shift = mod(k);
+    ring.style.transform = `rotate(${k * STEP}deg)`;
+    num.textContent = shift;
+    wheel.setAttribute("aria-valuenow", shift);
+    sample.textContent = shiftText(cipher.slice(0, cut), -shift);
+    rest.textContent = cipher.slice(cut);
+    outer.forEach((t, i) => t.classList.toggle("lit", i === 0));
   }
   function turn(d) {
-    if (solved) return;
-    s = (s + d + 26) % 26;
+    if (solved || !d) return;
+    k += d;
+    tone(520 + mod(k) * 14, { dur: 0.05, vol: 0.05, type: "triangle" });
     render();
-    if (s === key) {
-      solved = true;
-      view.textContent = plain; // original, with diacritics
+  }
+
+  function confirmKey() {
+    if (solved) return;
+    if (mod(k) !== key) {
+      tries++;
+      view.classList.remove("shake"); void view.offsetWidth; view.classList.add("shake");
+      tone(170, { type: "triangle", dur: 0.25, vol: 0.14 });
+      status.textContent = `Tohle není ono. Pokusů: ${tries}`;
+      if (tries >= 5) help.textContent = `Pomůcka: posun je ${key > 13 ? "větší než 13" : "nejvýš 13"} a první písmeno zprávy je ${bare.match(/[A-Z]/)?.[0] ?? "?"}.`;
+      else if (tries >= 3) help.textContent = `Pomůcka: první písmeno zprávy je ${bare.match(/[A-Z]/)?.[0] ?? "?"}.`;
+      return;
+    }
+    solved = true;
+    minus.disabled = plus.disabled = ok.disabled = true;
+    wheel.classList.add("done");
+    help.textContent = "";
+    status.textContent = tries === 0 ? "Napoprvé!" : "Máš to.";
+    chime();
+    reveal();
+  }
+
+  // letters unscramble from left to right, then the real text (with diacritics) appears
+  function reveal() {
+    const finish = () => {
+      view.textContent = plain;
       view.classList.add("solved");
-      minus.disabled = plus.disabled = true;
       if (ctx.sign) view.append(el("span", "cph-sign", "— " + ctx.sign));
       ctx.done();
-    }
+      // the app scrolls down to "Hotovo!"; bring her back to the message, which is the point
+      later(() => view.scrollIntoView({ behavior: "smooth", block: "nearest" }), 900);
+    };
+    if (reducedMotion()) return finish();
+    const frames = 30, size = Math.max(1, Math.ceil((bare.length - cut) / frames));
+    let n = cut;
+    const tick = () => {
+      n += size;
+      sample.textContent = bare.slice(0, n);
+      rest.textContent = cipher.slice(n);
+      if (n < bare.length) later(tick, 45); else later(finish, 350);
+    };
+    tick();
   }
+
+  // drag the wheel with a finger or mouse
+  let dragging = false, lastAngle = 0, carry = 0;
+  const angle = (e) => {
+    const r = wheel.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  };
+  wheel.addEventListener("pointerdown", (e) => {
+    if (solved) return;
+    e.preventDefault();
+    dragging = true; carry = 0; lastAngle = angle(e);
+    try { wheel.setPointerCapture(e.pointerId); } catch {}
+  });
+  wheel.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const a = angle(e);
+    let d = a - lastAngle;
+    if (d > 180) d -= 360; else if (d < -180) d += 360;
+    lastAngle = a; carry += d;
+    const steps = Math.trunc(carry / STEP);
+    if (steps) { carry -= steps * STEP; turn(steps); }
+  });
+  const stop = () => (dragging = false);
+  wheel.addEventListener("pointerup", stop);
+  wheel.addEventListener("pointercancel", stop);
+
   minus.addEventListener("click", () => turn(-1));
   plus.addEventListener("click", () => turn(1));
+  ok.addEventListener("click", confirmKey);
   const kd = (e) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
+    else if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); confirmKey(); }
   };
   window.addEventListener("keydown", kd);
   render();
-  return () => window.removeEventListener("keydown", kd);
+  return () => { window.removeEventListener("keydown", kd); timers.forEach(clearTimeout); timers.clear(); };
 }
