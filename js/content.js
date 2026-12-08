@@ -84,7 +84,7 @@ export const DAYS = {
 
   10: {
     type: "game", game: "jump", title: "Sob",
-    text: "Klepni na obrazovku (nebo mezerník) a přeskoč závěje. Doběhni do cíle. Nárazy bolí jen trochu.",
+    text: "Čtyřstovka se sobem. Klepnutí je skok, podržení vyšší skok. Nárazy tě nezastaví, jen stojí čas.",
   },
 
   11: {

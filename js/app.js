@@ -250,6 +250,7 @@ if (CONFIG.music === false) {
     if (taps.length === 4 && taps.every((t, i) => i === 0 || t - taps[i - 1] < 500)) {
       taps.length = 0;
       state.opened = {}; state.redeemed = {};
+      try { localStorage.removeItem("ana-advent-best"); } catch {} // game records too
       save(); renderGrid();
       toast("Postup vymazán.");
     }
