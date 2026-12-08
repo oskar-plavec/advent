@@ -77,8 +77,8 @@ export const DAYS = {
   },
 
   9: {
-    type: "quote", title: "Tři důvody",
-    text: "Kdybych měl sepsat všechny důvody, proč je dobrý nápad být s tebou, skončil bych o půlnoci a stejně bych neměl hotovo.\n\nTak aspoň tři:\n1. Smích.\n2. Klid, který kolem sebe máš.\n3. Že mě necháš být sám sebou.", // TODO
+    type: "quote", title: " Milá Áňo,",
+    text: "Doufám že tě mé psací skills neodradí, protože jetli mi něco nejde tak je to psát slohovky a ještě k tomu o citech. Nevim moc o čem ti napsat jelikož jsme spolu včera byli celý den, což jsem si moc užil. A doufám že ty taky. Ale byl jsem inspirován tvým deníkem tak tu zkusím sepsat něco ať si taky můžeš přečíst jak moc nadšen jsem že jsem s tebou. Ty jsi podle mě totiž vůbec neuvědomuješ jak moc stoupla moje kvalita života od doby co jsme spolu. Předtim většina mých dnů byla kromě tréninku bez nějaké smysluplné náplně jelikož škola mě i předtím nebavila a s kamarády jsem většinou dělal něco velmi zřídka. Takže jsem většínu podle tebe cool koníčků dělal sám. A nikdy mě ani nenapadlo že budu chodit s někym tak super se kterym budu moct dělat všechny svý koníčky a průměrný rande bude sportovní výkon co by většina populace nezvládla. A hlavně se s tebou cítím prostě moc kofortně a dobře a hezky se mi s tebou povídá prakticky o čemkoliv. Jo a taky jsi mě představila housku se sýrem což je fakt dobrá věc. A ještě je ještě gazilon důvodů ktrý mě teď momentálně nenapadaj ale já už musim jít spát tak nemá čas je vymýšlet. Reklamace pravopisu nepřijímám jsem rád že jsem ze sebe dostal alespoň trochu smysl dávající věty. Mám tě moc rád.", // TODO
     sign: "Oskar",
   },
 
