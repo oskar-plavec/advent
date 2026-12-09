@@ -116,7 +116,7 @@ export const DAYS = {
 
   15: {
     type: "game", game: "spotter", title: "Najdi odlišnou vločku",
-    text: "Mezi vločkami je jedna jiná. Najdi ji. Pět kol, pokaždé víc vloček.",
+    text: "Mezi vločkami je jedna jiná. Najdi ji. Osm kol, pokaždé víc vloček a menší rozdíl. Špatné klepnutí přidá dvě vteřiny.",
   },
 
   16: {

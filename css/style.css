@@ -155,6 +155,9 @@ body .letter + .sign { color: var(--ink); }
 .sp-c.bad { animation: shake .35s; }
 .sp-c.bad svg path { stroke: #d96a6a; }
 .sp-c.good svg path { stroke: #8fd19e; }
+.sp-c.hint { animation: sphint 1.4s ease-in-out infinite; }
+@keyframes sphint { 50% { background: rgba(242,184,75,.22); box-shadow: 0 0 0 2px rgba(242,184,75,.5); } }
+.sp-note { min-height: 1.3em; color: var(--ink); }
 
 /* wordle */
 .wd { display: grid; gap: 5px; }
