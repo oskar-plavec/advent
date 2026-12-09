@@ -105,7 +105,7 @@ export const DAYS = {
   13: {
     type: "game", game: "puzzle", title: "Puzzle",
     image: "photos/13.jpg", // TODO: fotka na puzzle (když chybí, vygeneruje se náhradní obrázek)
-    text: "Posunuj dílky, ať z toho zase vznikne obrázek.",
+    text: "Posunuj dílky, ať z toho zase vznikne obrázek. Tahnout můžeš i prstem. Po první výhře se dá zkusit těžší verze.",
   },
 
   14: {

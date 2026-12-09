@@ -137,11 +137,17 @@ body .letter + .sign { color: var(--ink); }
 .sm .part.drag { cursor: grabbing; }
 
 /* puzzle */
-.pz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 100%; max-width: 330px; aspect-ratio: 1; touch-action: manipulation; }
-.pz-t { border: 0; padding: 0; border-radius: 4px; cursor: pointer; background-repeat: no-repeat; position: relative; color: #fff; font: 600 20px var(--serif); text-shadow: 0 1px 4px #000; }
-.pz-t.blank { visibility: hidden; }
-.pz.solved { gap: 0; } .pz.solved .pz-t { border-radius: 0; cursor: default; }
-.pz.solved .pz-t.blank { visibility: visible; }
+.pz { position: relative; width: 100%; max-width: 330px; aspect-ratio: 1; touch-action: none; user-select: none; border-radius: 8px; background: rgba(255,255,255,.04); }
+.pz-t { position: absolute; left: 0; top: 0; transition: transform .16s ease-out; cursor: pointer; }
+.pz-i { position: absolute; inset: 1.5px; border-radius: 5px; background-repeat: no-repeat; display: grid; place-items: center;
+  color: #fff; font: 600 22px var(--serif); text-shadow: 0 1px 5px #000; transition: inset .4s, border-radius .4s, opacity .5s; }
+.pz-t.blank .pz-i { opacity: 0; }
+.pz.solved .pz-t { cursor: default; }
+.pz.solved .pz-i { inset: 0; border-radius: 0; color: transparent; text-shadow: none; }
+.pz.solved .pz-t.blank .pz-i { opacity: 1; }
+.pz.solved { box-shadow: 0 0 18px rgba(242,184,75,.35); }
+.pz-peek { position: absolute; inset: 0; z-index: 3; border-radius: 8px; background-size: cover; background-position: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.pz-peek.show { opacity: 1; }
 
 /* spotter */
 .sp { display: grid; gap: 4px; width: 100%; max-width: 340px; }
