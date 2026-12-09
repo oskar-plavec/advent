@@ -186,6 +186,12 @@ body .letter + .sign { color: var(--ink); }
 .tree-star-poly { transition: filter .4s; }
 .tree.lit .tree-star-poly, .dc.lit .tree-star-poly { filter: drop-shadow(0 0 8px #f2b84b) drop-shadow(0 0 18px #f2b84b); }
 .bulb { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; padding: 0; border-radius: 50%; border: 0; cursor: pointer; background: var(--c); opacity: .35; transition: opacity .12s, box-shadow .12s, transform .12s; }
+.tree.finale .bulb { animation: twinkle 1.6s ease-in-out infinite; }
+.tree.finale .bulb:nth-of-type(2) { animation-delay: .25s; } .tree.finale .bulb:nth-of-type(3) { animation-delay: .5s; }
+.tree.finale .bulb:nth-of-type(4) { animation-delay: .75s; } .tree.finale .bulb:nth-of-type(5) { animation-delay: 1s; } .tree.finale .bulb:nth-of-type(6) { animation-delay: 1.25s; }
+.tree.finale .tree-star-poly { animation: starglow 2.2s ease-in-out infinite; cursor: pointer; }
+@keyframes twinkle { 50% { opacity: .55; transform: scale(.94); } }
+@keyframes starglow { 50% { filter: drop-shadow(0 0 14px #f2b84b) drop-shadow(0 0 34px #ffd77a); } }
 .bulb.on, .tree.lit .bulb { opacity: 1; box-shadow: 0 0 20px var(--c), 0 0 4px #fff; transform: scale(1.12); }
 
 /* quiz */

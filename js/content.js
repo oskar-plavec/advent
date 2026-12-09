@@ -144,7 +144,7 @@ export const DAYS = {
 
   20: {
     type: "game", game: "lights", title: "Rozsviť stromek",
-    text: "Sleduj, jak žárovky blikají, a zopakuj pořadí. Když se spleteš, pustí se to znovu.",
+    text: "Sleduj, jak žárovky blikají, a zopakuj pořadí. Pořadí se každé kolo prodlouží a zrychlí. Když se spleteš, pustí se to znovu.",
   },
 
   21: {
