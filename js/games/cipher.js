@@ -3,22 +3,23 @@ import { s as svg } from "../tree.js";
 import { tone, chime } from "./kit.js";
 
 // Caesar cipher with a decoder wheel. ctx: message (plain text), shift (1-25 key), hint, sign.
-// The cipher text is shown as unbroken 5-letter blocks (no spaces or punctuation) and nothing decodes while she turns
-// the wheel: she has to read the wheel herself and confirm the key. Help appears after wrong tries, so it can always be solved:
-// 2 wrong = the first letter, 4 = one block decoded live, 6 = three blocks decoded live.
+// The cipher text keeps the word breaks (no punctuation) and nothing decodes while she turns the wheel:
+// she has to read the wheel herself and confirm the key. Help appears after wrong tries, so it can always be solved:
+// 2 wrong = the first letter, 4 = the first word decoded live, 6 = the first three words decoded live.
 const strip = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "");
 const A = 65, STEP = 360 / 26;
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const mod = (n) => ((n % 26) + 26) % 26;
 const shiftText = (text, k) => text.replace(/[A-Z]/g, (ch) => String.fromCharCode(mod(ch.charCodeAt(0) - A + k) + A));
 
-const group = (t) => t.replace(/(.{5})(?=.)/g, "$1 ");
 
 export function start(box, ctx) {
   const plain = String(ctx.message || "Veselé Vánoce.");
   const key = mod(ctx.shift | 0) || 7;
-  const letters = strip(plain).toUpperCase().replace(/[^A-Z]/g, "");
-  const cipher = shiftText(letters, key);
+  const words = strip(plain).toUpperCase().split(/\s+/).map((w) => w.replace(/[^A-Z]/g, "")).filter(Boolean);
+  const clear = words.join(" ");
+  const cipher = shiftText(clear, key);
+  const cipherWords = cipher.split(" ");
 
   const view = el("p", "cph-text");
   const sample = el("span", "cph-sample"), rest = el("span", "cph-rest");
@@ -56,7 +57,6 @@ export function start(box, ctx) {
   const status = el("p", "hud", "Venku je šifra, uvnitř skutečné písmeno. Najdi posun, který dává smysl, a potvrď ho.");
   const help = el("p", "hud cph-help");
   box.append(view, wheel, ctl, status, help);
-  if (ctx.hint) box.append(el("p", "hud cph-hint", ctx.hint));
 
   let k = 0, tries = 0, solved = false;
   const timers = new Set();
@@ -67,15 +67,15 @@ export function start(box, ctx) {
     ring.style.transform = `rotate(${k * STEP}deg)`;
     num.textContent = shift;
     wheel.setAttribute("aria-valuenow", shift);
-    showText(previewLetters(), shift);
+    showText(previewWords(), shift);
   }
-  // first n letters decoded with the current wheel position, the rest still scrambled
+  // first n words decoded with the current wheel position, the rest still scrambled
   function showText(n, shift) {
-    n = Math.min(n, cipher.length);
-    sample.textContent = n ? group(shiftText(cipher.slice(0, n), -shift)) : "";
-    rest.textContent = (n && n < cipher.length ? " " : "") + group(cipher.slice(n));
+    n = Math.min(n, cipherWords.length);
+    sample.textContent = n ? cipherWords.slice(0, n).map((w) => shiftText(w, -shift)).join(" ") : "";
+    rest.textContent = (n && n < cipherWords.length ? " " : "") + cipherWords.slice(n).join(" ");
   }
-  const previewLetters = () => (tries >= 6 ? 15 : tries >= 4 ? 5 : 0);
+  const previewWords = () => (tries >= 6 ? 3 : tries >= 4 ? 1 : 0);
   function turn(d) {
     if (solved || !d) return;
     k += d;
@@ -90,9 +90,9 @@ export function start(box, ctx) {
       view.classList.remove("shake"); void view.offsetWidth; view.classList.add("shake");
       tone(170, { type: "triangle", dur: 0.25, vol: 0.14 });
       status.textContent = `Tohle není ono. Pokusů: ${tries}`;
-      if (tries >= 6) help.textContent = "Pomůcka: první tři bloky se teď rozšifrují, jak otáčíš kolem.";
-      else if (tries >= 4) help.textContent = "Pomůcka: první blok se teď rozšifruje, jak otáčíš kolem.";
-      else if (tries >= 2) help.textContent = `Pomůcka: zpráva začíná písmenem ${letters[0] ?? "?"}.`;
+      if (tries >= 6) help.textContent = "Pomůcka: první tři slova se teď rozšifrují, jak otáčíš kolem.";
+      else if (tries >= 4) help.textContent = "Pomůcka: první slovo se teď rozšifruje, jak otáčíš kolem.";
+      else if (tries >= 2) help.textContent = `Pomůcka: zpráva začíná písmenem ${clear[0] ?? "?"}.`;
       render();
       return;
     }
@@ -116,13 +116,13 @@ export function start(box, ctx) {
       later(() => view.scrollIntoView({ behavior: "smooth", block: "nearest" }), 900);
     };
     if (reducedMotion()) return finish();
-    const frames = 40, size = Math.max(1, Math.ceil(letters.length / frames));
+    const frames = 40, size = Math.max(1, Math.ceil(clear.length / frames));
     let n = 0;
     const tick = () => {
-      n = Math.min(letters.length, n + size);
-      sample.textContent = group(letters.slice(0, n));
-      rest.textContent = (n < letters.length ? " " : "") + group(cipher.slice(n));
-      if (n < letters.length) later(tick, 45); else later(finish, 350);
+      n = Math.min(clear.length, n + size);
+      sample.textContent = clear.slice(0, n);
+      rest.textContent = cipher.slice(n);
+      if (n < clear.length) later(tick, 45); else later(finish, 350);
     };
     tick();
   }

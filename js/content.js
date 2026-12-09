@@ -10,7 +10,7 @@
 //    game    – game: catch | memory | snowman | jump | puzzle |
 //                    spotter | wordle | lights | quiz | cipher | decorate
 //              text = zadání hry
-//              cipher: message = tajná zpráva, shift = klíč (1–25), hint = nápověda, sign
+//              cipher: message = tajná zpráva, shift = klíč (1–25), sign
 //
 //  Řádky označené TODO jsou ty, které by měly být osobní.
 // ============================================================
@@ -98,7 +98,6 @@ export const DAYS = {
     text: "Zpráva je zašifrovaná. Na kole je vidět, které písmeno se skrývá pod kterým. Najdi správný posun a potvrď ho.",
     message: "Snad to nebylo moc lehký, Mám tě moc rád", // šifruje se bez diakritiky, po rozluštění se ukáže správně
     shift: 20, // klíč, 1–25
-    hint: "Nápověda: klíč je číslo, které k nám patří. (doplň vlastní)", // TODO
     sign: "Oskar",
   },
 
