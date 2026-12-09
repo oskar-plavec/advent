@@ -8,7 +8,6 @@ const W = 360, H = 240, GROUND = 196, DEER_X = 70;
 const PX_PER_M = 27, METRES = 400, GOAL = METRES * PX_PER_M;
 const V0 = 170, V1 = 265;            // running speed at the start / at the finish
 const GRAV = 1700, HOLD_GRAV = 800, HOLD_TIME = 0.22, JUMP_V = 465;
-const TARGET = 57.29;                // a number Ana might recognise
 
 const KINDS = {
   drift:   { w: 34, h: 22 },
@@ -50,12 +49,10 @@ export function createRun(rng = Math.random) {
     const top = o.h + 34;
     [-30, 0, 30].forEach((dx, k) => treats.push({ x: o.x + o.w / 2 + dx, y: top - (k === 1 ? 0 : 12), kind: "ginger", got: false }));
   });
-  const rollAt = obstacles.find((o) => o.x > GOAL * 0.66) || obstacles[obstacles.length - 1];
-  treats.push({ x: rollAt.x + rollAt.w / 2, y: 112, kind: "roll", got: false });
 
   const s = {
     dist: 0, y: 0, vy: 0, time: 0, slow: 0, inv: 0, buffer: 0, hold: 0,
-    hits: 0, ginger: 0, roll: false, won: false, obstacles, hanging, treats,
+    hits: 0, ginger: 0, won: false, obstacles, hanging, treats,
   };
 
   function jump() { s.vy = JUMP_V; s.hold = HOLD_TIME; s.buffer = 0; }
@@ -108,7 +105,7 @@ export function createRun(rng = Math.random) {
         const cy = s.y + 22;
         if (Math.abs(cy - t.y) < 24) {
           t.got = true;
-          if (t.kind === "roll") { s.roll = true; ev.push("roll"); } else { s.ginger++; ev.push("ginger"); }
+          s.ginger++; ev.push("ginger");
         }
       }
       if (s.dist >= GOAL) { s.dist = GOAL; s.won = true; ev.push("won"); }
@@ -158,8 +155,7 @@ function drawDeer(g, x, y, phase, airborne) {
   ellipse(g, hx + 3, hy - 2, 1.6, 1.8, "#1a100a");                // eye
   ellipse(g, hx + 3.5, hy - 2.6, 0.5, 0.5, "#fff");
   g.fillStyle = "#f6f1e4"; g.fillRect(x - 8, y - 28 + bob, 15, 11); // race bib
-  g.fillStyle = "#c0392b"; g.font = "700 8.5px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText("57", x - 0.5, y - 22 + bob);
+  g.fillStyle = "#c0392b"; g.fillRect(x - 8, y - 28 + bob, 15, 3); // red band on the bib
 }
 
 function spruce(g, x, base, h, fill, snow) {
@@ -253,13 +249,6 @@ function drawIcicles(g, o, sx) {
 }
 
 function drawTreat(g, t, x, y) {
-  if (t.kind === "roll") { // a bread roll with a slice of cheese
-    ellipse(g, x, y + 4, 12, 5, "#c8852f");
-    g.fillStyle = "#f5cd47"; g.beginPath(); g.moveTo(x - 13, y); g.lineTo(x + 13, y); g.lineTo(x + 9, y + 5); g.lineTo(x + 3, y + 2); g.lineTo(x - 13, y + 3); g.fill();
-    g.beginPath(); g.ellipse(x, y - 1, 12, 8, 0, Math.PI, Math.PI * 2); g.fillStyle = "#e0a24a"; g.fill();
-    line(g, [x - 4, y - 7, x - 6, y - 3], 1.4, "#f6d9a0"); line(g, [x + 3, y - 7, x + 1, y - 3], 1.4, "#f6d9a0");
-    return;
-  }
   ellipse(g, x, y - 5, 4, 4, "#b8763a");                          // gingerbread figure
   line(g, [x - 6, y, x + 6, y], 4, "#b8763a"); line(g, [x, y - 2, x, y + 3], 5, "#b8763a");
   line(g, [x, y + 3, x - 4, y + 8], 3.6, "#b8763a"); line(g, [x, y + 3, x + 4, y + 8], 3.6, "#b8763a");
@@ -311,7 +300,6 @@ export function start(box, ctx) {
     for (const ev of events) {
       if (ev === "hit") { tone(150, { type: "triangle", dur: 0.25, slide: -80, vol: 0.16 }); pop("Au!"); }
       else if (ev === "ginger") tone(1000 + s.ginger * 20, { dur: 0.14, vol: 0.08 });
-      else if (ev === "roll") { chime([784, 1047, 1319]); pop("Houska se sýrem!"); }
       else if (ev === "land" && motion) for (let i = 0; i < 5; i++) dust.push({ x: DEER_X - 10 + i * 5, y: GROUND, vx: -40 - Math.random() * 60, vy: -Math.random() * 40, t: 0.35 });
       else if (ev === "won") finish();
     }
@@ -407,14 +395,11 @@ export function start(box, ctx) {
       if (best != null) g.fillText("Tvůj rekord: " + seconds(best), W / 2, 166);
     } else if (mode === "won") {
       g.fillStyle = "rgba(8,12,24,.72)"; g.fillRect(0, 0, W, H);
-      g.fillStyle = "#f2b84b"; g.font = "600 34px Georgia, serif"; g.fillText(seconds(s.time), W / 2, 72);
+      g.fillStyle = "#f2b84b"; g.font = "600 34px Georgia, serif"; g.fillText(seconds(s.time), W / 2, 84);
       g.fillStyle = "#e9e6dc"; g.font = "14px system-ui, sans-serif";
-      g.fillText(record ? "Nový rekord!" : "Rekord: " + seconds(getBest("jump") ?? s.time), W / 2, 104);
+      g.fillText(record ? "Nový rekord!" : "Rekord: " + seconds(getBest("jump") ?? s.time), W / 2, 120);
       const total = s.treats.filter((t) => t.kind === "ginger").length;
-      g.fillText(`Nárazy: ${s.hits}   •   Perníčky: ${s.ginger} / ${total}`, W / 2, 128);
-      if (s.roll) g.fillText("A jedna houska se sýrem.", W / 2, 150);
-      g.font = "italic 13px Georgia, serif"; g.fillStyle = "#b8c2d8";
-      g.fillText(s.time < TARGET ? "Pod 57.29. To číslo ti něco říká?" : "Zkus se dostat pod 57.29.", W / 2, 178);
+      g.fillText(`Nárazy: ${s.hits}   •   Perníčky: ${s.ginger} / ${total}`, W / 2, 146);
     }
   }
 

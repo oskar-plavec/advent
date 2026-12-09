@@ -3,30 +3,22 @@ import { s as svg } from "../tree.js";
 import { tone, chime } from "./kit.js";
 
 // Caesar cipher with a decoder wheel. ctx: message (plain text), shift (1-25 key), hint, sign.
-// Turning the wheel only decodes the first few letters; she has to confirm the key to read the rest.
-// Help appears after wrong tries, so it can always be solved.
+// The cipher text is shown as unbroken 5-letter blocks (no spaces or punctuation) and nothing decodes while she turns
+// the wheel: she has to read the wheel herself and confirm the key. Help appears after wrong tries, so it can always be solved:
+// 2 wrong = the first letter, 4 = one block decoded live, 6 = three blocks decoded live.
 const strip = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "");
 const A = 65, STEP = 360 / 26;
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const mod = (n) => ((n % 26) + 26) % 26;
 const shiftText = (text, k) => text.replace(/[A-Z]/g, (ch) => String.fromCharCode(mod(ch.charCodeAt(0) - A + k) + A));
 
-// how many characters make a useful sample: whole words, at least 6 letters
-function sampleLength(text) {
-  let letters = 0;
-  for (let i = 0; i < text.length; i++) {
-    if (/[A-Z]/.test(text[i])) letters++;
-    else if (letters >= 6) return i + 1; // end of the word that reached six letters
-  }
-  return text.length;
-}
+const group = (t) => t.replace(/(.{5})(?=.)/g, "$1 ");
 
 export function start(box, ctx) {
   const plain = String(ctx.message || "Veselé Vánoce.");
   const key = mod(ctx.shift | 0) || 7;
-  const bare = strip(plain).toUpperCase();
-  const cipher = shiftText(bare, key);
-  const cut = sampleLength(bare);
+  const letters = strip(plain).toUpperCase().replace(/[^A-Z]/g, "");
+  const cipher = shiftText(letters, key);
 
   const view = el("p", "cph-text");
   const sample = el("span", "cph-sample"), rest = el("span", "cph-rest");
@@ -61,7 +53,7 @@ export function start(box, ctx) {
   const plus = mk("btn ghost cph-btn", "▶", "Posun vpřed");
   ctl.append(minus, ok, plus);
 
-  const status = el("p", "hud", "Otáčej kolem, dokud začátek nedává smysl.");
+  const status = el("p", "hud", "Venku je šifra, uvnitř skutečné písmeno. Najdi posun, který dává smysl, a potvrď ho.");
   const help = el("p", "hud cph-help");
   box.append(view, wheel, ctl, status, help);
   if (ctx.hint) box.append(el("p", "hud cph-hint", ctx.hint));
@@ -75,10 +67,15 @@ export function start(box, ctx) {
     ring.style.transform = `rotate(${k * STEP}deg)`;
     num.textContent = shift;
     wheel.setAttribute("aria-valuenow", shift);
-    sample.textContent = shiftText(cipher.slice(0, cut), -shift);
-    rest.textContent = cipher.slice(cut);
-    outer.forEach((t, i) => t.classList.toggle("lit", i === 0));
+    showText(previewLetters(), shift);
   }
+  // first n letters decoded with the current wheel position, the rest still scrambled
+  function showText(n, shift) {
+    n = Math.min(n, cipher.length);
+    sample.textContent = n ? group(shiftText(cipher.slice(0, n), -shift)) : "";
+    rest.textContent = (n && n < cipher.length ? " " : "") + group(cipher.slice(n));
+  }
+  const previewLetters = () => (tries >= 6 ? 15 : tries >= 4 ? 5 : 0);
   function turn(d) {
     if (solved || !d) return;
     k += d;
@@ -93,8 +90,10 @@ export function start(box, ctx) {
       view.classList.remove("shake"); void view.offsetWidth; view.classList.add("shake");
       tone(170, { type: "triangle", dur: 0.25, vol: 0.14 });
       status.textContent = `Tohle není ono. Pokusů: ${tries}`;
-      if (tries >= 5) help.textContent = `Pomůcka: posun je ${key > 13 ? "větší než 13" : "nejvýš 13"} a první písmeno zprávy je ${bare.match(/[A-Z]/)?.[0] ?? "?"}.`;
-      else if (tries >= 3) help.textContent = `Pomůcka: první písmeno zprávy je ${bare.match(/[A-Z]/)?.[0] ?? "?"}.`;
+      if (tries >= 6) help.textContent = "Pomůcka: první tři bloky se teď rozšifrují, jak otáčíš kolem.";
+      else if (tries >= 4) help.textContent = "Pomůcka: první blok se teď rozšifruje, jak otáčíš kolem.";
+      else if (tries >= 2) help.textContent = `Pomůcka: zpráva začíná písmenem ${letters[0] ?? "?"}.`;
+      render();
       return;
     }
     solved = true;
@@ -117,13 +116,13 @@ export function start(box, ctx) {
       later(() => view.scrollIntoView({ behavior: "smooth", block: "nearest" }), 900);
     };
     if (reducedMotion()) return finish();
-    const frames = 30, size = Math.max(1, Math.ceil((bare.length - cut) / frames));
-    let n = cut;
+    const frames = 40, size = Math.max(1, Math.ceil(letters.length / frames));
+    let n = 0;
     const tick = () => {
-      n += size;
-      sample.textContent = bare.slice(0, n);
-      rest.textContent = cipher.slice(n);
-      if (n < bare.length) later(tick, 45); else later(finish, 350);
+      n = Math.min(letters.length, n + size);
+      sample.textContent = group(letters.slice(0, n));
+      rest.textContent = (n < letters.length ? " " : "") + group(cipher.slice(n));
+      if (n < letters.length) later(tick, 45); else later(finish, 350);
     };
     tick();
   }
