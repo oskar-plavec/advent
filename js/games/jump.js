@@ -220,7 +220,8 @@ function drawObstacle(g, o, sx) {
     g.bezierCurveTo(sx + 2, GROUND - o.h * 1.25, sx + o.w * 0.6, GROUND - o.h * 1.35, sx + o.w + 7, GROUND + 2);
     g.fillStyle = "#fff"; g.fill(); g.strokeStyle = "#a9bbdd"; g.lineWidth = 1.4; g.stroke();
   } else if (o.kind === "log") {
-    g.fillStyle = "#6d4326"; g.beginPath(); g.roundRect(sx, GROUND - o.h, o.w, o.h, 8); g.fill();
+    const r = 8, x0 = sx, y0 = GROUND - o.h, x1 = sx + o.w, y1 = GROUND;
+    g.fillStyle = "#6d4326"; g.beginPath(); g.moveTo(x0 + r, y0); g.arcTo(x1, y0, x1, y1, r); g.arcTo(x1, y1, x0, y1, r); g.arcTo(x0, y1, x0, y0, r); g.arcTo(x0, y0, x1, y0, r); g.closePath(); g.fill();
     ellipse(g, sx + 7, GROUND - o.h / 2, 6, o.h / 2 - 1, "#c9976a");
     ellipse(g, sx + 7, GROUND - o.h / 2, 3, o.h / 4, "#a86f42");
     line(g, [sx + 14, GROUND - o.h + 2, sx + o.w - 5, GROUND - o.h + 2], 4, "#fff");

@@ -13,12 +13,12 @@ const shiftText = (text, k) => text.replace(/[A-Z]/g, (ch) => String.fromCharCod
 
 // how many characters make a useful sample: whole words, at least 6 letters
 function sampleLength(text) {
-  let n = 0;
-  for (const word of text.split(/(?<=\s)/)) {
-    n += word.length;
-    if (text.slice(0, n).replace(/[^A-Z]/g, "").length >= 6) break;
+  let letters = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (/[A-Z]/.test(text[i])) letters++;
+    else if (letters >= 6) return i + 1; // end of the word that reached six letters
   }
-  return n;
+  return text.length;
 }
 
 export function start(box, ctx) {
@@ -159,7 +159,7 @@ export function start(box, ctx) {
   const kd = (e) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
-    else if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); confirmKey(); }
+    else if (e.key === "Enter") { e.preventDefault(); confirmKey(); }
   };
   window.addEventListener("keydown", kd);
   render();

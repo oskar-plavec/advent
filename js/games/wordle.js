@@ -132,7 +132,7 @@ export function start(box, ctx) {
 
   const kd = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === "Enter") { if (!(e.target instanceof HTMLButtonElement)) { e.preventDefault(); submit(); } }
+    if (e.key === "Enter") { e.preventDefault(); submit(); }
     else if (e.key === "Backspace") back();
     else { const ch = norm(e.key); if (/^[A-Z]$/.test(ch)) type(ch); }
   };

@@ -109,6 +109,7 @@ export function start(box, ctx) {
     timers.forEach(clearTimeout); timers.clear();
     finished = false; again.hidden = true; mistakes = 0; len = START; seq = []; extend();
     tree.classList.remove("lit", "finale");
+    bulbs.forEach((b) => b.classList.remove("on"));
     show(true);
   }
   again.addEventListener("click", begin);
