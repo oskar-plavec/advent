@@ -89,8 +89,8 @@ export const DAYS = {
 
   11: {
     type: "song", title: "Písnička na dnešek",
-    text: "Tohle mi připomíná tebe. Pusť si to se sluchátky a nikam nespěchej.", // TODO: vyber písničku
-    link: { url: "https://open.spotify.com/", label: "Pustit" }, // TODO: vlož odkaz
+    text: "Ty si to nebudeš moct pustit v buse. Měla by sis koupit sluchátka.", // TODO: vyber písničku
+    link: { url: "https://open.spotify.com/track/7nQ7XPVDTt6qyFxBlxh9Xu?si=ab4b7037053646dc", label: "Pustit" }, // TODO: vlož odkaz
   },
 
   12: {
