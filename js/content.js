@@ -108,9 +108,15 @@ export const DAYS = {
   },
 
   14: {
-    type: "song", title: "Písnička č. 2",
-    text: "Dnes bez proslovu. Jen tohle.", // TODO
-    link: { url: "https://open.spotify.com/", label: "Pustit" }, // TODO
+    type: "game", game: "quiz", title: "Kvíz č. 2",
+    text: "Druhé kolo. Tentokrát zjistíme, jestli jsi dávala pozor i v kalendáři.",
+    // TODO: zkontroluj otázky (answer: 0 = první možnost, 1 = druhá, 2 = třetí)
+    questions: [
+      { q: "Jakou dobrou věc jsi mi představila?", options: ["Ovesnou kaši", "Housku se sýrem", "Matchu"], answer: 1, right: "Ano. Od té doby je život lepší.", wrong: "Špatně. Správně: housku se sýrem." },
+      { q: "Co se mi od doby, co jsme spolu, zhoršilo?", options: ["Čas na Instagramu", "Čas na čtyřstovce", "Spánek"], answer: 0, right: "Jo, ale za to můžeš ty, takže se to nepočítá.", wrong: "Ne. Správně: čas na Instagramu." },
+      { q: "Co by sis podle mě měla koupit?", options: ["Nové tretry", "Teplejší čepici", "Sluchátka"], answer: 2, right: "Přesně. Kvůli autobusu.", wrong: "Taky by se hodilo, ale správně jsou sluchátka." },
+      { q: "Jaký byl klíč k tajné zprávě?", options: ["7", "20", "12"], answer: 1, right: "Vidím, že to nebylo moc lehký.", wrong: "Už zapomenuto? Bylo to 20." },
+    ],
   },
 
   15: {
