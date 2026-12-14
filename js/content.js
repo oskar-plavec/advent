@@ -109,13 +109,13 @@ export const DAYS = {
 
   14: {
     type: "game", game: "quiz", title: "Kvíz č. 2",
-    text: "Druhé kolo. Tentokrát zjistíme, jestli jsi dávala pozor i v kalendáři.",
+    text: "Druhé kolo. Tentokrát trochu těžší.",
     // TODO: zkontroluj otázky (answer: 0 = první možnost, 1 = druhá, 2 = třetí)
     questions: [
-      { q: "Jakou dobrou věc jsi mi představila?", options: ["Ovesnou kaši", "Housku se sýrem", "Matchu"], answer: 1, right: "Ano. Od té doby je život lepší.", wrong: "Špatně. Správně: housku se sýrem." },
-      { q: "Co se mi od doby, co jsme spolu, zhoršilo?", options: ["Čas na Instagramu", "Čas na čtyřstovce", "Spánek"], answer: 0, right: "Jo, ale za to můžeš ty, takže se to nepočítá.", wrong: "Ne. Správně: čas na Instagramu." },
-      { q: "Co by sis podle mě měla koupit?", options: ["Nové tretry", "Teplejší čepici", "Sluchátka"], answer: 2, right: "Přesně. Kvůli autobusu.", wrong: "Taky by se hodilo, ale správně jsou sluchátka." },
-      { q: "Jaký byl klíč k tajné zprávě?", options: ["7", "20", "12"], answer: 1, right: "Vidím, že to nebylo moc lehký.", wrong: "Už zapomenuto? Bylo to 20." },
+      { q: "Kolikrát jsem byl v Rumunsku?", options: ["3x", "2x", "1x"], answer: 1, right: "Správně.", wrong: "Špatně." },
+      { q: "Kolik přibližně wattů ušetří aero ponožky?", options: ["5", "20", "50"], answer: 0, right: "Správně. Kéž by to bylo víc.", wrong: "Bohužel ne, ale kéž by." },
+      { q: "Kolik nejvíc jsem udělal kroků za den?", options: ["60k", "100k", "50k"], answer: 2, right: "Je to tak, 49 850 přesně.", wrong: "Špatně, ale snad to někdy dám." },
+      { q: "Co je můj nejméně oblíbený cvik v posilovně?", options: ["Bench", "Výpady", "Dřep s konstrukcí"], answer: 1, right: "Správně.", wrong: "Špatně, správně jsou výpady." },
     ],
   },
 
