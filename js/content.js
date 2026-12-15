@@ -125,8 +125,14 @@ export const DAYS = {
   },
 
   16: {
-    type: "coupon", title: "Masáž",
-    text: "Záda, ramena nebo nohy. Délka: dokud neusnu já.",
+    type: "game", game: "quiz", title: "Kvíz č. 3",
+    text: "Třetí kolo.",
+    // TODO: uprav otázky a správné odpovědi (answer: 0 = první možnost, 1 = druhá, 2 = třetí)
+    questions: [
+      { q: "Jak se jmenuje advokátní kancelář mého táty?", options: ["Plavec & partners", "Plavec AK", "Law Plavec"], answer: 0, right: "Správně.", wrong: "Špatně." },
+      { q: "Co je moje oblíbená barva?", options: ["Červená", "Zelená", "Růžová"], answer: 1, right: "Červenou už nechci víc a modrá se mi protiví. Jen zelená to může být tydydudu.", wrong: "Červenou už nechci víc a modrá se mi protiví. Jen zelená to může být tydydudu." },
+      { q: "Kolik zubů moudrosti mám?", options: ["2", "1", "4"], answer: 0, right: "Správně.", wrong: "Špatně." },
+    ],
   },
 
   17: {
@@ -138,7 +144,7 @@ export const DAYS = {
   18: {
     type: "game", game: "wordle", title: "Slovo dne",
     word: "KAKAO", // 5 písmen, můžeš s diakritikou (hádá se bez ní)
-    text: "Uhodni slovo o pěti písmenech. Šest pokusů. Nápověda: bez toho by zima nebyla zima.",
+    text: "Uhodni slovo o pěti písmenech. Šest pokusů.",
   },
 
   19: {
