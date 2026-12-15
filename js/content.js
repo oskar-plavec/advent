@@ -129,9 +129,11 @@ export const DAYS = {
     text: "Třetí kolo.",
     // TODO: uprav otázky a správné odpovědi (answer: 0 = první možnost, 1 = druhá, 2 = třetí)
     questions: [
-      { q: "Jak se jmenuje advokátní kancelář mého táty?", options: ["Plavec & partners", "Plavec AK", "Law Plavec"], answer: 0, right: "Správně.", wrong: "Špatně." },
+      { q: "Jak se jmenuje advokátní kancelář mého táty?", options: ["Plavec & partners", "Plavec AK", "Law Plavec"], answer: 0, right: "Správně neboli zkráceně PPAK.", wrong: "Špatně, ale nejlepší by bylo něco jako Swimmer's law." },
       { q: "Co je moje oblíbená barva?", options: ["Červená", "Zelená", "Růžová"], answer: 1, right: "Červenou už nechci víc a modrá se mi protiví. Jen zelená to může být tydydudu.", wrong: "Červenou už nechci víc a modrá se mi protiví. Jen zelená to může být tydydudu." },
       { q: "Kolik zubů moudrosti mám?", options: ["2", "1", "4"], answer: 0, right: "Správně.", wrong: "Špatně." },
+      { q: "Doplň čtvrtou otázku?", options: ["Možnost A", "Možnost B", "Možnost C"], answer: 0, right: "Správně.", wrong: "Špatně." }, // TODO
+      { q: "Doplň pátou otázku?", options: ["Možnost A", "Možnost B", "Možnost C"], answer: 0, right: "Správně.", wrong: "Špatně." }, // TODO
     ],
   },
 
