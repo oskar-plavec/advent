@@ -132,8 +132,8 @@ export const DAYS = {
       { q: "Jak se jmenuje advokátní kancelář mého táty?", options: ["Plavec & partners", "Plavec AK", "Law Plavec"], answer: 0, right: "Správně neboli zkráceně PPAK.", wrong: "Špatně, ale nejlepší by bylo něco jako Swimmer's law." },
       { q: "Co je moje oblíbená barva?", options: ["Červená", "Zelená", "Růžová"], answer: 1, right: "Červenou už nechci víc a modrá se mi protiví. Jen zelená to může být tydydudu.", wrong: "Červenou už nechci víc a modrá se mi protiví. Jen zelená to může být tydydudu." },
       { q: "Kolik zubů moudrosti mám?", options: ["2", "1", "4"], answer: 0, right: "Správně.", wrong: "Špatně." },
-      { q: "Doplň čtvrtou otázku?", options: ["Možnost A", "Možnost B", "Možnost C"], answer: 0, right: "Správně.", wrong: "Špatně." }, // TODO
-      { q: "Doplň pátou otázku?", options: ["Možnost A", "Možnost B", "Možnost C"], answer: 0, right: "Správně.", wrong: "Špatně." }, // TODO
+      { q: "Kolik mám bratranců a sestřenic?", options: ["2-7", "6-4", "3-4"], answer: 0, right: "Je to tak, docela čučím, že to víš.", wrong: "Špatně, ale já sám to musel dlouze počítat." },
+      { q: "Jak moc tě mám rád?", options: ["Vůbec", "Jen malinko", "Moc"], answer: 2, right: "Jsi nejlepší.", wrong: "To abych ti to začal víc říkat." },
     ],
   },
 
