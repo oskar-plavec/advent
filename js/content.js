@@ -138,9 +138,9 @@ export const DAYS = {
   },
 
   17: {
-    type: "photo", title: "Tohle se povedlo",
-    image: "photos/17.jpg", // TODO
-    text: "Doplň popisek.", // TODO
+    type: "photo", title: "Šel bych zase bruslit někdy, ať tě to pořádně naučíme",
+    image: "photos/17.jpeg",
+    text: "Mám tě rád.",
   },
 
   18: {
