@@ -145,7 +145,7 @@ export const DAYS = {
 
   18: {
     type: "game", game: "wordle", title: "Slovo dne",
-    word: "KAKAO", // 5 písmen, můžeš s diakritikou (hádá se bez ní)
+    word: "TUŇÁK", // 5 písmen, můžeš s diakritikou (hádá se bez ní)
     text: "Uhodni slovo o pěti písmenech. Šest pokusů.",
   },
 
