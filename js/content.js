@@ -151,8 +151,8 @@ export const DAYS = {
 
   19: {
     type: "song", title: "Písnička č. 3",
-    text: "Na dny, kdy ti někdo řekne, že něco nezvládneš. (Zvládneš.)", // TODO
-    link: { url: "https://open.spotify.com/", label: "Pustit" }, // TODO
+    text: "Doufám, že si dobře pamatuju, že je to tvoje oblíbená. Omlouvám se za zpoždění :) Mám tě rád.",
+    link: { url: "https://open.spotify.com/track/5R0NhmTTImiueyO4iswYUI?si=7b077a0126324aae", label: "Pustit" },
   },
 
   20: {
