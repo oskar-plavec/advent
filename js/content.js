@@ -161,9 +161,9 @@ export const DAYS = {
   },
 
   21: {
-    type: "song", title: "Nejdelší noc",
-    text: "Dnes je nejdelší noc v roce, takže potřebuje soundtrack.", // TODO
-    link: { url: "https://open.spotify.com/", label: "Otevřít playlist" }, // TODO
+    type: "song", title: "Na vlásku",
+    text: "Někdy si to můžeme pustit. Bohužel toto políčko bude fungovat jen u mě na počítači.",
+    link: { url: "https://www.disneyplus.com/cs-cz/browse/entity-197d29a0-7a57-4eca-afa9-da1c050c5abe", label: "Pustit film" },
   },
 
   22: {
