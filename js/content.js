@@ -178,9 +178,9 @@ export const DAYS = {
   },
 
   23: {
-    type: "quote", title: "Nazdar",
-    text: "Hrozně bych ti chtěl napsat nějakej hezkej dopis, ale moje múza potřebuje taper před Štědrým dnem, takže máš smůlu. ;-) Ale v rámci rozcvičení ti alespoň poděkuju za hezkej výlet a řeknu ti, že tě mám moc rád.",
-    sign: "Oskar",
+    type: "song", title: "Nazdar",
+    text: "Hrozně bych ti chtěl napsat nějakej hezkej dopis, ale moje múza potřebuje taper před Štědrým dnem, takže máš smůlu. ;-) Ale v rámci rozcvičení ti alespoň poděkuju za hezkej výlet a řeknu ti, že tě mám moc rád. Plus tu pro tebe mám písničku.",
+    link: { url: "https://open.spotify.com/track/1rTRz8mFlFszwN2sQXBCK8?si=e4244b8837b341eb", label: "Pustit" },
   },
 
   24: {
