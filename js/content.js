@@ -167,8 +167,14 @@ export const DAYS = {
   },
 
   22: {
-    type: "coupon", title: "Vaření na přání",
-    text: "Ty vybereš jídlo, já ho uvařím a umyju po sobě nádobí. Opravdu po sobě.",
+    type: "game", game: "quiz", title: "Kvíz č. 4",
+    text: "Čtvrté kolo.",
+    questions: [
+      { q: "Kolik nejvíc km jsem uběhl za měsíc?", options: ["400", "350", "380"], answer: 0, right: "Správně.", wrong: "Špatně." },
+      { q: "Kolik mobilů jsem vystřídal za poslední 3 roky?", options: ["6", "4", "5"], answer: 2, right: "Správně.", wrong: "Špatně." },
+      { q: "Jak dlouhé mám hůlky na běžky?", options: ["180", "175", "170"], answer: 1, right: "Správně.", wrong: "Špatně." },
+      { q: "Co je moje oblíbená písnička na řízení elektroauta?", options: ["Im machine", "AKM", "Tři přání"], answer: 1, right: "Toto je elektro.", wrong: "Špatně." },
+    ],
   },
 
   23: {
