@@ -179,7 +179,7 @@ export const DAYS = {
 
   23: {
     type: "quote", title: "Nazdar",
-    text: "Bych ti hrozně chtěl napsat nějakej hezkej dopis ale moje můza potřebuje taper před štědrým dnem, takže máš smůlu. ;-) Ale v rámci rozcvičení ti alespoň poděkuju za hezkej výlet a řeknu ti že tě mám moc rád.", // TODO
+    text: "Hrozně bych ti chtěl napsat nějakej hezkej dopis, ale moje múza potřebuje taper před Štědrým dnem, takže máš smůlu. ;-) Ale v rámci rozcvičení ti alespoň poděkuju za hezkej výlet a řeknu ti, že tě mám moc rád.",
     sign: "Oskar",
   },
 
