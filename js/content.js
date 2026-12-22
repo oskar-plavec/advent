@@ -178,8 +178,8 @@ export const DAYS = {
   },
 
   23: {
-    type: "quote", title: "Díky",
-    text: "Zítra je Štědrý den, takže jen krátce: díky za tenhle rok. Byl lepší, protože v něm jsi byla ty.", // TODO
+    type: "quote", title: "Nazdar",
+    text: "Bych ti hrozně chtěl napsat nějakej hezkej dopis ale moje můza potřebuje taper před štědrým dnem, takže máš smůlu. ;-) Ale v rámci rozcvičení ti alespoň poděkuju za hezkej výlet a řeknu ti že tě mám moc rád.", // TODO
     sign: "Oskar",
   },
 
