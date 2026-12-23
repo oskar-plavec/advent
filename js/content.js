@@ -185,7 +185,14 @@ export const DAYS = {
 
   24: {
     type: "letter", title: "Štědrý den",
-    text: "Ahojda Áňo,\n v první řadě ti přeju krásné Vánoce. No a nevim moc dál co dřív. Takže v random pořadí pokračujeme. Díky za tenhle rok nejen za tu krátkou část co jsme spolu tak i za tu kdy jsem spolu nebyli jelikož ta byla taky fajn. Taky ti chci poděkovat za hezký výlet do Pece, já si ho moc užil, ikdyž neskončil asi 100% podle představ. Ale tak alespoń jsme se poznali víc v situacích kde věci nejdou úlně podle plánu. Dále bych ti chtěl říct že tě mám moc rád. Cítím se s tebou fakt dobře ať děláme cokoliv a nejradši bych s tebou dělal všechno a furt. Sice nejsem a ještě asi chvilku nebudu ready ti říc, že tě miluji, ale jak jsem řikal tak all the signs are there. Nejradši bych byl celý den s tebou a pokud nejsem tak mi chybíš.  ", // TODO
+    text: "Ahojda Áňo,\n v první řadě ti přeju krásné Vánoce. No a nevim moc dál co dřív. Takže v random pořadí pokračujeme. Díky za tenhle rok nejen za tu krátkou část co jsme spolu tak i za tu kdy jsem spolu nebyli jelikož ta byla taky fajn. Taky ti chci poděkovat za hezký výlet do Pece, já si ho moc užil, ikdyž neskončil 100% podle představ. Ale tak alespoň jsme se poznali víc v situacích kde věci nejdou úplně podle plánu. Dále bych ti chtěl říct že tě mám moc rád. Cítím se s tebou fakt dobře ať děláme cokoliv a nejradši bych s tebou dělal všechno a furt. Sice nejsem a ještě asi chvilku nebudu ready ti říc, že tě miluju, ale jak jsem řikal tak all the signs are there. Nejradši bych byl celý den s tebou a pokud nejsem tak mi chybíš a těšim se až se zase uvidíme. No a v nemoslední řadě doufám že sis tenhle můj nápad s adventím kalendářem užila já jsem si ho totiž užil dělat. Člověk si totiž u psaní hezký urovná myšlenky co a jak má. Ještě mě napadlo tady na konec dopísku udělat rychlí qvíz jelikož ty mě baví nejvíc :)", // TODO
     sign: "Tvůj Oskar",
+    quizIntro: "A teď ten kvíz.", // TODO
+    // TODO: kvíz na konci dopisu (answer: 0 = první možnost, 1 = druhá, 2 = třetí)
+    questions: [
+      { q: "Kolik pravopisných chyb se mi povedlo natropit v dopísku?", options: ["0", "18", "29"], answer: 2, right: "Správně, bohužel.", wrong: "No bylo to kapku víc." }, // TODO
+      { q: "Kolik dřevěných jídelních nástrojů jsem už vyřezal?", options: ["14", "12", "11"], answer: 1, right: "Sám bych tipoval míň.", wrong: "Špatně" }, // TODO
+      { q: "Co je má oblíbená knížka?", options: ["Harry Potter", "Motýlek", "Karpatské hry"], answer: 2, right: "Správně, ale všchny bych považoval za oblíbený", wrong: "Špatně, ale vzásadě ne všechny jsou super" }, // TODO
+    ],
   },
 }; 

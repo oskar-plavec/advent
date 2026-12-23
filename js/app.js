@@ -145,6 +145,14 @@ const renderers = {
   letter(d, body) {
     body.append(paragraphs(d.text, "letter"));
     if (d.sign) body.append(el("p", "sign", d.sign));
+    if (d.questions?.length) { // volitelný kvíz na konci dopisu
+      if (d.quizIntro) body.append(el("p", "plain game-intro", d.quizIntro));
+      const box = el("div", "game");
+      body.append(box);
+      import("./games/quiz.js")
+        .then((m) => { const c = m.start(box, { ...d, done() { confetti($("card").querySelector(".card-inner")); snow.burst(3000); } }); if (typeof c === "function") cleanup = c; })
+        .catch((e) => { console.error(e); });
+    }
   },
   game(d, body, n) {
     if (d.text) body.append(el("p", "plain game-intro", d.text));
