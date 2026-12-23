@@ -185,7 +185,7 @@ export const DAYS = {
 
   24: {
     type: "letter", title: "Štědrý den",
-    text: "Ano,\n\nDošlo to až sem. Pokud jsi otevřela všechna dvířka, víš, že jsem se snažil být vtipný a jen občas jsem to přehnal.\n\nTohle je ta část, kde bych měl napsat něco velkého. Napíšu radši něco pravdivého: jsem rád, že tě mám. Hlavně dnes, ale i ve všední úterý.\n\nVesele Vánoce.\n\n(sem dopiš to nejdůležitější)", // TODO
+    text: "Ahojda Áňo,\n v první řadě ti přeju krásné Vánoce. No a nevim moc dál co dřív. Takže v random pořadí pokračujeme. Díky za tenhle rok nejen za tu krátkou část co jsme spolu tak i za tu kdy jsem spolu nebyli jelikož ta byla taky fajn. Taky ti chci poděkovat za hezký výlet do Pece, já si ho moc užil, ikdyž neskončil asi 100% podle představ. Ale tak alespoń jsme se poznali víc v situacích kde věci nejdou úlně podle plánu. Dále bych ti chtěl říct že tě mám moc rád. Cítím se s tebou fakt dobře ať děláme cokoliv a nejradši bych s tebou dělal všechno a furt. Sice nejsem a ještě asi chvilku nebudu ready ti říc, že tě miluji, ale jak jsem řikal tak all the signs are there. Nejradši bych byl celý den s tebou a pokud nejsem tak mi chybíš.  ", // TODO
     sign: "Tvůj Oskar",
   },
-};
+}; 
